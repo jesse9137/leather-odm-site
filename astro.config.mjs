@@ -3,8 +3,8 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  // Replace with your production custom domain on Cloudflare Pages
-  site: 'https://atelier-vera.pages.dev',
+  // Production domain on Cloudflare Pages (replace when custom domain is bound)
+  site: 'https://leather-odm-site.pages.dev',
   output: 'static',
   trailingSlash: 'never',
   i18n: {

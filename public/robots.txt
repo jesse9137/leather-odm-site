@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://atelier-vera.pages.dev/sitemap-index.xml
+Sitemap: https://leather-odm-site.pages.dev/sitemap-index.xml

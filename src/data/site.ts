@@ -1,7 +1,7 @@
 export const SITE_CONFIG = {
   brandName: 'ATELIER VÉRA',
   tagline: 'Private Label & ODM Leather Goods Manufacturer',
-  domain: 'https://atelier-vera.pages.dev',
+  domain: 'https://leather-odm-site.pages.dev',
   email: 'odm@atelier-vera.com',
   whatsappNumber: '8613800138000', // Replace with your actual WhatsApp number (digits only, with country code)
   whatsappDisplay: '+86 138 0013 8000',
