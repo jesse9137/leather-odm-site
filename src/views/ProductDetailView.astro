@@ -1,0 +1,172 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { PRODUCTS, type Product } from '../data/products';
+import { SITE_CONFIG } from '../data/site';
+import { getLocalizedPath, type Locale } from '../i18n/config';
+import { getTranslations } from '../i18n/translations';
+
+interface Props {
+  locale: Locale;
+  product: Product;
+}
+
+const { locale, product } = Astro.props;
+const t = getTranslations(locale);
+const copy = product.copy[locale];
+const related = PRODUCTS.filter((p) => p.slug !== product.slug).slice(0, 3);
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: copy.name,
+  sku: product.sku,
+  description: copy.description,
+  material: copy.material,
+  brand: {
+    '@type': 'Brand',
+    name: SITE_CONFIG.brandName,
+  },
+  offers: {
+    '@type': 'Offer',
+    availability: 'https://schema.org/MadeToOrder',
+    businessFunction: 'http://purl.org/goodrelations/v1#Sell',
+  },
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${copy.name} (${product.sku}) | ${SITE_CONFIG.brandName}`}
+  description={`${copy.shortDesc} MOQ: ${product.moq}. ${copy.material}.`}
+  jsonLd={productSchema}
+>
+  <section class="max-w-7xl mx-auto px-6 lg:px-10 pt-10 pb-20">
+    <!-- Breadcrumb -->
+    <div class="mb-8">
+      <a
+        href={getLocalizedPath('/collections', locale)}
+        class="text-xs tracking-[0.18em] uppercase text-muted hover:text-ink transition-colors"
+      >
+        ← {t.product.backToCollections}
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <!-- Visual Column -->
+      <div class="lg:col-span-6 lg:sticky lg:top-28">
+        <div class="bg-sand aspect-[4/5] overflow-hidden border border-stone">
+          <Image
+            src={product.image}
+            alt={`${copy.name} — ${copy.material}`}
+            widths={[640, 1080]}
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            loading="eager"
+            class="w-full h-full object-cover object-center"
+          />
+        </div>
+
+        <!-- Swatch Strip -->
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-4 px-1">
+          <div class="flex items-center gap-3">
+            {product.swatches.map((s) => (
+              <div class="inline-flex items-center gap-1.5 text-xs text-muted">
+                <span class="w-3.5 h-3.5 rounded-full border border-ink/20" style={`background-color: ${s.hex};`} />
+                <span>{s.name}</span>
+              </div>
+            ))}
+          </div>
+          <span class="text-[11px] tracking-[0.16em] uppercase text-muted">{product.sku}</span>
+        </div>
+      </div>
+
+      <!-- Technical Specifications Column -->
+      <div class="lg:col-span-6 space-y-8">
+        <div class="space-y-3">
+          <p class="eyebrow">
+            {t.collections.categories[product.category]} · {product.sku}
+          </p>
+          <h1 class="font-display text-4xl md:text-5xl text-ink font-normal">{copy.name}</h1>
+          <p class="text-base text-muted leading-relaxed">{copy.description}</p>
+        </div>
+
+        <!-- Key Highlights -->
+        <ul class="space-y-2.5 text-sm text-ink/90">
+          {copy.highlights.map((h) => (
+            <li class="flex items-start gap-3">
+              <span class="text-bronze mt-0.5">—</span>
+              <span>{h}</span>
+            </li>
+          ))}
+        </ul>
+
+        <!-- Technical Spec Table -->
+        <div class="border-t border-b border-stone divide-y divide-stone text-sm">
+          <div class="py-3.5 grid grid-cols-12 gap-4">
+            <span class="col-span-5 text-muted">{t.product.moqLabel}</span>
+            <span class="col-span-7 text-ink font-medium">{product.moq}</span>
+          </div>
+          <div class="py-3.5 grid grid-cols-12 gap-4">
+            <span class="col-span-5 text-muted">{t.product.sampleLeadLabel}</span>
+            <span class="col-span-7 text-ink">{product.sampleLead}</span>
+          </div>
+          <div class="py-3.5 grid grid-cols-12 gap-4">
+            <span class="col-span-5 text-muted">{t.product.bulkLeadLabel}</span>
+            <span class="col-span-7 text-ink">{product.bulkLead}</span>
+          </div>
+          <div class="py-3.5 grid grid-cols-12 gap-4">
+            <span class="col-span-5 text-muted">{t.product.materialLabel}</span>
+            <span class="col-span-7 text-ink">{copy.material}</span>
+          </div>
+          <div class="py-3.5 grid grid-cols-12 gap-4">
+            <span class="col-span-5 text-muted">{t.product.dimensionsLabel}</span>
+            <span class="col-span-7 text-ink">{product.dimensions}</span>
+          </div>
+          <div class="py-3.5 grid grid-cols-12 gap-4">
+            <span class="col-span-5 text-muted">{t.product.hardwareLabel}</span>
+            <span class="col-span-7 text-ink">{copy.hardware}</span>
+          </div>
+          <div class="py-3.5 grid grid-cols-12 gap-4">
+            <span class="col-span-5 text-muted">{t.product.liningLabel}</span>
+            <span class="col-span-7 text-ink">{copy.lining}</span>
+          </div>
+        </div>
+
+        <!-- ODM Customization Options -->
+        <div class="bg-sand/55 border border-stone p-6 space-y-3">
+          <h2 class="font-display text-2xl text-ink">{t.product.customizationTitle}</h2>
+          <ul class="space-y-2 text-sm text-muted">
+            {t.product.customizationItems.map((item) => (
+              <li class="flex items-start gap-2.5">
+                <span class="text-bronze">·</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pre-filled Style Inquiry Section -->
+    <div id="inquire" class="mt-20 pt-16 hairline-t max-w-4xl">
+      <div class="space-y-2 mb-8">
+        <p class="eyebrow">{product.sku}</p>
+        <h2 class="font-display text-3xl md:text-4xl text-ink font-normal">{t.product.inquiryTitle}</h2>
+        <p class="text-sm text-muted">{t.product.inquirySubtitle}</p>
+      </div>
+      <InquiryForm locale={locale} prefilledStyle={`${product.sku} — ${copy.name}`} />
+    </div>
+
+    <!-- Related Silhouettes -->
+    <div class="mt-24 pt-16 hairline-t">
+      <h2 class="font-display text-3xl md:text-4xl text-ink font-normal mb-10">{t.product.relatedTitle}</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {related.map((item) => (
+          <ProductCard product={item} locale={locale} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

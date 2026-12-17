@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { PRODUCTS, type BagCategory } from '../data/products';
+import type { Locale } from '../i18n/config';
+import { getTranslations } from '../i18n/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const categories: BagCategory[] = ['tote', 'crossbody', 'briefcase', 'backpack'];
+---
+
+<BaseLayout
+  locale={locale}
+  title={t.meta.collectionsTitle}
+  description={t.meta.collectionsDesc}
+>
+  <section class="max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-10">
+    <div class="max-w-2xl space-y-4">
+      <p class="eyebrow">{t.collections.eyebrow}</p>
+      <h1 class="font-display text-5xl md:text-6xl text-ink font-normal">{t.collections.title}</h1>
+      <p class="text-base text-muted leading-relaxed">{t.collections.subtitle}</p>
+    </div>
+
+    <!-- Instant Static Category Filter -->
+    <div class="mt-10 pt-6 hairline-t flex flex-wrap items-center gap-3" role="tablist" aria-label="Filter by category">
+      <button
+        type="button"
+        data-filter="all"
+        class="filter-btn px-5 py-2.5 text-xs tracking-[0.18em] uppercase border border-obsidian bg-obsidian text-ivory transition-colors cursor-pointer"
+      >
+        {t.collections.filterAll}
+      </button>
+      {categories.map((cat) => (
+        <button
+          type="button"
+          data-filter={cat}
+          class="filter-btn px-5 py-2.5 text-xs tracking-[0.18em] uppercase border border-stone text-muted hover:border-ink hover:text-ink transition-colors cursor-pointer"
+        >
+          {t.collections.categories[cat]}
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-6 lg:px-10 py-8">
+    <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
+      {PRODUCTS.map((product) => (
+        <ProductCard product={product} locale={locale} />
+      ))}
+    </div>
+    <p id="catalog-empty" class="hidden py-16 text-center text-muted text-sm">
+      {t.collections.emptyState}
+    </p>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const cards = document.querySelectorAll<HTMLElement>('#catalog-grid > article');
+  const emptyMsg = document.getElementById('catalog-empty');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.filter || 'all';
+      buttons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('bg-obsidian', active);
+        b.classList.toggle('text-ivory', active);
+        b.classList.toggle('border-obsidian', active);
+        b.classList.toggle('border-stone', !active);
+        b.classList.toggle('text-muted', !active);
+      });
+
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const match = target === 'all' || card.dataset.category === target;
+        card.classList.toggle('hidden', !match);
+        if (match) visibleCount++;
+      });
+
+      emptyMsg?.classList.toggle('hidden', visibleCount > 0);
+    });
+  });
+</script>

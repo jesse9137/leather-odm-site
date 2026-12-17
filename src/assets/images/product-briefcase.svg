@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" fill="none">
+  <rect width="600" height="750" fill="#F2EDE6"/>
+  <defs>
+    <linearGradient id="bgShade" x1="0" y1="0" x2="600" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6F2EC"/>
+      <stop offset="100%" stop-color="#E7E0D5"/>
+    </linearGradient>
+    <linearGradient id="leatherDark" x1="110" y1="250" x2="490" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2A2826"/>
+      <stop offset="55%" stop-color="#1D1B1A"/>
+      <stop offset="100%" stop-color="#141312"/>
+    </linearGradient>
+    <linearGradient id="flapGrad" x1="110" y1="250" x2="490" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#33302D"/>
+      <stop offset="100%" stop-color="#211F1E"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#bgShade)"/>
+  <ellipse cx="300" cy="575" rx="195" ry="18" fill="#1A1918" fill-opacity="0.11"/>
+  <!-- Top rolled handles -->
+  <path d="M232 276V224C232 198 252 182 300 182C348 182 368 198 368 224V276" stroke="#1E1D1C" stroke-width="14" stroke-linecap="round"/>
+  <path d="M232 276V224C232 198 252 182 300 182C348 182 368 198 368 224V276" stroke="#3D3A37" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+  <!-- Main briefcase body -->
+  <rect x="108" y="268" width="384" height="288" rx="14" fill="url(#leatherDark)"/>
+  <!-- Architectural top panel & stitch lines -->
+  <path d="M108 282C108 274.268 114.268 268 122 268H478C485.732 268 492 274.268 492 282V358H108V282Z" fill="url(#flapGrad)"/>
+  <line x1="122" y1="358" x2="478" y2="358" stroke="#4A4540" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <rect x="118" y="278" width="364" height="268" rx="10" stroke="#3A3633" stroke-width="1" stroke-dasharray="3 4" opacity="0.65"/>
+  <!-- Gunmetal zipper / clasp accent -->
+  <rect x="274" y="348" width="52" height="20" rx="2" fill="#8C6D4F"/>
+  <rect x="296" y="354" width="8" height="8" rx="1" fill="#1A1918"/>
+  <!-- Subtle atelier dimension lines -->
+  <line x1="108" y1="615" x2="492" y2="615" stroke="#8C6D4F" stroke-width="0.8" opacity="0.55"/>
+  <line x1="108" y1="609" x2="108" y2="621" stroke="#8C6D4F" stroke-width="0.8" opacity="0.55"/>
+  <line x1="492" y1="609" x2="492" y2="621" stroke="#8C6D4F" stroke-width="0.8" opacity="0.55"/>
+  <text x="300" y="638" text-anchor="middle" fill="#645E58" font-family="Georgia, serif" font-size="13" letter-spacing="3">39 × 29 × 7 CM · ODM ARCHIVE</text>
+</svg>

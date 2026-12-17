@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { SITE_CONFIG } from '../data/site';
+import type { Locale } from '../i18n/config';
+import { getTranslations } from '../i18n/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+  `Hello ${SITE_CONFIG.brandName}, I would like to request an ODM quote.`
+)}`;
+---
+
+<BaseLayout
+  locale={locale}
+  title={t.meta.contactTitle}
+  description={t.meta.contactDesc}
+>
+  <section class="max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-24">
+    <div class="max-w-3xl space-y-4 mb-14">
+      <p class="eyebrow">{t.contact.eyebrow}</p>
+      <h1 class="font-display text-5xl md:text-6xl text-ink font-normal">{t.contact.title}</h1>
+      <p class="text-base md:text-lg text-muted leading-relaxed">{t.contact.subtitle}</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <!-- Form -->
+      <div class="lg:col-span-8">
+        <InquiryForm locale={locale} />
+      </div>
+
+      <!-- Direct Desk Info -->
+      <aside class="lg:col-span-4 space-y-8 border-t lg:border-t-0 lg:border-l border-stone pt-8 lg:pt-0 lg:pl-10">
+        <h2 class="font-display text-3xl text-ink font-normal">{t.contact.directTitle}</h2>
+
+        <div class="space-y-6 text-sm">
+          <div>
+            <p class="text-[11px] tracking-[0.18em] uppercase text-bronze mb-1">{t.contact.emailLabel}</p>
+            <a href={`mailto:${SITE_CONFIG.email}`} class="text-ink hover:text-bronze underline underline-offset-4 decoration-stone">
+              {SITE_CONFIG.email}
+            </a>
+          </div>
+
+          <div>
+            <p class="text-[11px] tracking-[0.18em] uppercase text-bronze mb-1">{t.contact.whatsappLabel}</p>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-ink hover:text-bronze underline underline-offset-4 decoration-stone"
+            >
+              {SITE_CONFIG.whatsappDisplay}
+            </a>
+          </div>
+
+          <div>
+            <p class="text-[11px] tracking-[0.18em] uppercase text-bronze mb-1">{t.contact.atelierLabel}</p>
+            <p class="text-muted leading-relaxed">{SITE_CONFIG.address}</p>
+          </div>
+        </div>
+
+        <p class="text-xs text-muted pt-6 hairline-t leading-relaxed">
+          {t.contact.responseNote}
+        </p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

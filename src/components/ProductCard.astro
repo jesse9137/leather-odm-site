@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import type { Product } from '../data/products';
+import { getLocalizedPath, type Locale } from '../i18n/config';
+import { getTranslations } from '../i18n/translations';
+
+interface Props {
+  product: Product;
+  locale: Locale;
+}
+
+const { product, locale } = Astro.props;
+const t = getTranslations(locale);
+const copy = product.copy[locale];
+const href = getLocalizedPath(`/products/${product.slug}`, locale);
+---
+
+<article
+  class="group flex flex-col bg-ivory"
+  data-category={product.category}
+>
+  <a href={href} class="block relative overflow-hidden bg-sand aspect-[4/5]">
+    <Image
+      src={product.image}
+      alt={`${copy.name} — ${copy.material}`}
+      widths={[480, 760]}
+      sizes="(max-width: 768px) 100vw, 33vw"
+      class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+    />
+    <span class="absolute top-4 left-4 bg-ivory/90 backdrop-blur-sm px-2.5 py-1 text-[10px] tracking-[0.18em] uppercase text-ink">
+      {product.sku}
+    </span>
+  </a>
+
+  <div class="pt-5 flex-1 flex flex-col justify-between gap-4">
+    <div>
+      <div class="flex items-center justify-between gap-2 mb-1.5">
+        <span class="text-[11px] tracking-[0.16em] uppercase text-bronze">
+          {t.collections.categories[product.category]}
+        </span>
+        <div class="flex items-center gap-1.5" aria-label="Available leather colors">
+          {product.swatches.map((swatch) => (
+            <span
+              class="w-2.5 h-2.5 rounded-full border border-ink/15"
+              style={`background-color: ${swatch.hex};`}
+              title={swatch.name}
+            />
+          ))}
+        </div>
+      </div>
+
+      <h3 class="font-display text-2xl text-ink group-hover:text-bronze transition-colors">
+        <a href={href}>{copy.name}</a>
+      </h3>
+      <p class="mt-2 text-sm text-muted leading-relaxed line-clamp-2">
+        {copy.shortDesc}
+      </p>
+    </div>
+
+    <div class="pt-4 hairline-t flex items-center justify-between text-xs text-muted">
+      <span>{t.collections.moqLabel}: <strong class="text-ink font-medium">{product.moq}</strong></span>
+      <a
+        href={href}
+        class="tracking-[0.16em] uppercase text-[11px] text-ink group-hover:text-bronze transition-colors"
+      >
+        {t.collections.viewSpecs} →
+      </a>
+    </div>
+  </div>
+</article>

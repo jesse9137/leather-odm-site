@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" fill="none">
+  <rect width="600" height="750" fill="#F2EDE6"/>
+  <defs>
+    <linearGradient id="bpBg" x1="0" y1="0" x2="600" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6F2EC"/>
+      <stop offset="100%" stop-color="#E7E0D5"/>
+    </linearGradient>
+    <linearGradient id="tanLeather" x1="165" y1="180" x2="435" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9A6B46"/>
+      <stop offset="55%" stop-color="#7D5233"/>
+      <stop offset="100%" stop-color="#5E3B23"/>
+    </linearGradient>
+    <linearGradient id="tanFlap" x1="165" y1="190" x2="435" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#AA7952"/>
+      <stop offset="100%" stop-color="#875A39"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#bpBg)"/>
+  <ellipse cx="300" cy="585" rx="145" ry="16" fill="#1A1918" fill-opacity="0.11"/>
+  <!-- Top loop handle -->
+  <path d="M268 205V178C268 162 282 152 300 152C318 152 332 162 332 178V205" stroke="#5E3B23" stroke-width="11" stroke-linecap="round"/>
+  <!-- Main architectural backpack body -->
+  <path d="M172 248C172 214 198 192 232 192H368C402 192 428 214 428 248V538C428 552 417 564 402 564H198C183 564 172 552 172 538V248Z" fill="url(#tanLeather)"/>
+  <!-- Minimalist flap -->
+  <path d="M172 248C172 214 198 192 232 192H368C402 192 428 214 428 248V326C428 338 418 348 406 348H194C182 348 172 338 172 326V248Z" fill="url(#tanFlap)"/>
+  <path d="M184 338H416" stroke="#C79A73" stroke-width="1.1" stroke-dasharray="4 4" opacity="0.65"/>
+  <!-- Front vertical architectural pocket -->
+  <rect x="202" y="388" width="196" height="142" rx="8" stroke="#4A2E1A" stroke-width="1.5" fill="#70482C" fill-opacity="0.35"/>
+  <!-- Hidden brass clasp -->
+  <rect x="288" y="332" width="24" height="32" rx="3" fill="#C4A47C"/>
+  <circle cx="300" cy="354" r="3" fill="#3D2B1F"/>
+  <!-- Dimension guide -->
+  <line x1="172" y1="620" x2="428" y2="620" stroke="#8C6D4F" stroke-width="0.8" opacity="0.55"/>
+  <line x1="172" y1="614" x2="172" y2="626" stroke="#8C6D4F" stroke-width="0.8" opacity="0.55"/>
+  <line x1="428" y1="614" x2="428" y2="626" stroke="#8C6D4F" stroke-width="0.8" opacity="0.55"/>
+  <text x="300" y="642" text-anchor="middle" fill="#645E58" font-family="Georgia, serif" font-size="13" letter-spacing="3">30 × 41 × 13 CM · ODM ARCHIVE</text>
+</svg>

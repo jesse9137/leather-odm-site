@@ -1,0 +1,108 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_CONFIG } from '../data/site';
+import { getAlternateLinks, LOCALE_LABELS, type Locale } from '../i18n/config';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  ogImage?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { locale, title, description, ogImage, jsonLd } = Astro.props;
+const siteOrigin = (Astro.site?.toString() || SITE_CONFIG.domain).replace(/\/+$/, '');
+const canonicalPath = Astro.url.pathname === '/' ? '' : Astro.url.pathname.replace(/\/+$/, '');
+const canonicalUrl = `${siteOrigin}${canonicalPath}`;
+const alternates = getAlternateLinks(Astro.url.pathname, siteOrigin);
+const defaultAlternate = alternates.find((a) => a.locale === 'en')?.href || siteOrigin;
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE_CONFIG.brandName,
+  url: siteOrigin,
+  email: SITE_CONFIG.email,
+  description: SITE_CONFIG.tagline,
+  foundingDate: String(SITE_CONFIG.foundedYear),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE_CONFIG.address,
+    addressCountry: 'CN',
+  },
+};
+
+const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const allSchemas = [orgSchema, ...extraSchemas];
+const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+  `Hello ${SITE_CONFIG.brandName}, I would like to inquire about ODM leather bag manufacturing.`
+)}`;
+---
+
+<!doctype html>
+<html lang={LOCALE_LABELS[locale].hreflang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    {alternates.map((alt) => (
+      <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={defaultAlternate} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_CONFIG.brandName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={LOCALE_LABELS[locale].hreflang.replace('-', '_')} />
+    {ogImage && <meta property="og:image" content={`${siteOrigin}${ogImage}`} />}
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Quiet Luxury Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    {allSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body class="bg-ivory text-ink min-h-screen flex flex-col selection:bg-espresso selection:text-ivory">
+    <Navbar locale={locale} />
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <Footer locale={locale} />
+
+    <!-- Floating WhatsApp B2B Quick Contact -->
+    <a
+      href={whatsappUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat on WhatsApp"
+      class="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2.5 bg-obsidian text-ivory px-4 py-3 text-xs tracking-[0.16em] uppercase border border-stone/20 shadow-lg hover:bg-espresso transition-colors duration-300"
+    >
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span>WhatsApp</span>
+    </a>
+  </body>
+</html>

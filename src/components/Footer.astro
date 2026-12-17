@@ -1,0 +1,90 @@
+---
+import { SITE_CONFIG } from '../data/site';
+import { LOCALES, LOCALE_LABELS, getLocalizedPath, stripLocaleFromPath, type Locale } from '../i18n/config';
+import { getTranslations } from '../i18n/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const currentBasePath = stripLocaleFromPath(Astro.url.pathname);
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-obsidian text-ivory/90 mt-24">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+    <!-- Brand -->
+    <div class="space-y-4">
+      <a href={getLocalizedPath('/', locale)} class="font-display text-2xl tracking-[0.22em] uppercase text-ivory">
+        {SITE_CONFIG.brandName}
+      </a>
+      <p class="text-sm text-ivory/65 leading-relaxed">
+        {t.footer.desc}
+      </p>
+      <div class="flex flex-wrap gap-2 pt-2">
+        {SITE_CONFIG.certifications.map((cert) => (
+          <span class="text-[10px] tracking-[0.14em] uppercase px-2.5 py-1 border border-ivory/15 text-ivory/70">
+            {cert}
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div>
+      <h4 class="text-[11px] tracking-[0.2em] uppercase text-bronze mb-5 font-medium">{t.footer.navTitle}</h4>
+      <ul class="space-y-3 text-sm text-ivory/75">
+        <li><a href={getLocalizedPath('/', locale)} class="hover:text-ivory transition-colors">{t.nav.home}</a></li>
+        <li><a href={getLocalizedPath('/collections', locale)} class="hover:text-ivory transition-colors">{t.nav.collections}</a></li>
+        <li><a href={getLocalizedPath('/odm-process', locale)} class="hover:text-ivory transition-colors">{t.nav.odmProcess}</a></li>
+        <li><a href={getLocalizedPath('/about', locale)} class="hover:text-ivory transition-colors">{t.nav.about}</a></li>
+        <li><a href={getLocalizedPath('/contact', locale)} class="hover:text-ivory transition-colors">{t.nav.contact}</a></li>
+      </ul>
+    </div>
+
+    <!-- Capabilities -->
+    <div>
+      <h4 class="text-[11px] tracking-[0.2em] uppercase text-bronze mb-5 font-medium">{t.footer.capabilitiesTitle}</h4>
+      <ul class="space-y-3 text-sm text-ivory/70">
+        {t.footer.capabilitiesList.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Direct Desk -->
+    <div class="space-y-4">
+      <h4 class="text-[11px] tracking-[0.2em] uppercase text-bronze mb-5 font-medium">{t.footer.contactTitle}</h4>
+      <div class="space-y-2 text-sm text-ivory/75">
+        <p>
+          <a href={`mailto:${SITE_CONFIG.email}`} class="hover:text-ivory underline underline-offset-4 decoration-ivory/30">
+            {SITE_CONFIG.email}
+          </a>
+        </p>
+        <p>{SITE_CONFIG.whatsappDisplay}</p>
+        <p class="text-ivory/55 text-xs leading-relaxed pt-1">{SITE_CONFIG.address}</p>
+      </div>
+      <div class="pt-3 flex items-center gap-3 text-xs tracking-[0.15em]">
+        {LOCALES.map((loc) => (
+          <a
+            href={getLocalizedPath(currentBasePath, loc)}
+            class:list={[
+              loc === locale ? 'text-ivory underline underline-offset-4 decoration-bronze' : 'text-ivory/50 hover:text-ivory',
+            ]}
+          >
+            {LOCALE_LABELS[loc].short}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-ivory/10">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/50">
+      <p>© {year} {SITE_CONFIG.brandName}. {t.footer.copyright}</p>
+      <p class="tracking-[0.14em] uppercase">{SITE_CONFIG.location}</p>
+    </div>
+  </div>
+</footer>
