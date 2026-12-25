@@ -25,10 +25,14 @@
 ## 2. 技术架构与静态 SEO 特性
 
 - **纯静态输出（`output: 'static'`）**：所有页面在构建时预渲染为纯 HTML，部署在 Cloudflare 全球边缘 CDN，欧美访客打开速度极快、零服务器运维成本。
-- **原生多语言（i18n）**：
-  - 默认英文无前缀：`/`、`/collections`、`/products/[slug]`、`/odm-process`、`/about`、`/contact`
-  - 德语：`/de/...`；法语：`/fr/...`
-  - 导航栏与页脚内置无刷新语言切换器，自动保持当前页面路径。
+- **原生多语言（i18n）+ Cloudflare 边缘按地区自动路由（`functions/_middleware.ts`）**：
+  - 默认英文无前缀：`/`、`/collections`、`/products/[slug]`、`/odm-process`、`/about`、`/contact`；德语 `/de/...`；法语 `/fr/...`。
+  - **Geo-IP 自动切换**：利用 Cloudflare 免费的边缘地理信息 `request.cf.country`，德国/奥地利/列支敦士登（`DE/AT/LI`）访客首次进入 `/` 自动跳转 `/de`，法国/比利时/摩纳哥/卢森堡（`FR/BE/MC/LU`）自动跳转 `/fr`，瑞士（`CH`）结合浏览器语言自动分流 `de`/`fr`；其余地区默认英文 `/`。
+  - **SEO 与用户偏好保护**：自动放行 Googlebot/Bingbot 等搜索引擎爬虫（绝不干扰多语种收录）；用户点击顶部或底部语言切换器时会写入 30 天 `av_locale` Cookie，后续访问严格尊重手动选择。
+- **差异化轻奢工坊交互体验**：
+  - **交互式 ODM 实时定制台**（`src/components/AtelierConfigurator.astro`）：买家可在线切换包型、6 种 LWG 制革厂皮料色号、4 种 PVD 五金电镀，输入自家品牌名实时预览盲压/烫金/金属铭牌效果，并一键将完整规格单带入询盘表单。
+  - **交互式皮具工艺热点解剖图**（`src/components/CraftHotspots.astro`）：在实拍皮包大图上点击 01–04 工艺坐标，近距离检验 PVD 五金、1.6mm 头层牛皮、4 层耐寒油边与 7–9 SPI 蜡线车缝标准。
+  - **Polène / Valextra 式画报级视觉**：全屏暗调建筑光影 Hero、工艺宣言滚动条、非对称数字画廊（Lookbook）与克制的滚动渐显动效。
 - **技术 SEO 全套内置**：
   - 自动生成 `canonical` 与多语言 `hreflang`（`en-US`、`de-DE`、`fr-FR`、`x-default`）。
   - 自动输出 Open Graph、Twitter Card 与 JSON-LD 结构化数据（`Organization`、`WebSite`、`Product`、`FAQPage`）。

@@ -1,13 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProductCard from '../components/ProductCard.astro';
+import AtelierConfigurator from '../components/AtelierConfigurator.astro';
+import CraftHotspots from '../components/CraftHotspots.astro';
 import { SITE_CONFIG } from '../data/site';
-import { getFeaturedProducts } from '../data/products';
+import { PRODUCTS } from '../data/products';
 import { getLocalizedPath, type Locale } from '../i18n/config';
 import { getTranslations } from '../i18n/translations';
 import heroAtelierImg from '../assets/images/hero-atelier.jpg';
-import productToteImg from '../assets/images/product-tote.jpg';
 
 interface Props {
   locale: Locale;
@@ -15,7 +15,53 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getTranslations(locale);
-const featured = getFeaturedProducts();
+
+const lookbookProducts = [PRODUCTS[0], PRODUCTS[1], PRODUCTS[3], PRODUCTS[4]].filter(Boolean);
+
+const EXTRA = {
+  en: {
+    archiveBadge: 'ARCHIVE NO. 01 · PRIVATE LABEL & ODM ATELIER',
+    workbenchCta: 'Launch Live ODM Studio',
+    ticker: [
+      'LWG Gold Certified Tanneries',
+      '50-Piece Capsule MOQ',
+      '7–10 Day Rapid Prototyping',
+      '4-Coat Hand-Painted Costa Edging',
+      'PVD Solid Brass Hardware',
+      'EU & US DDP Door-to-Door Logistics',
+    ],
+    lookbookEyebrow: 'Digital Lookbook · 01 — 04',
+    lookbookTitle: 'Architectural Silhouettes, Ready for Your Crest',
+  },
+  de: {
+    archiveBadge: 'ARCHIV NR. 01 · PRIVATE LABEL & ODM ATELIER',
+    workbenchCta: 'Live ODM-Studio starten',
+    ticker: [
+      'LWG-Gold-zertifizierte Gerbereien',
+      'Mindestmenge ab 50 Stück',
+      '7–10 Tage Musterbau',
+      '4-fach handversiegelte Kanten',
+      'PVD-Massivmessing-Beschläge',
+      'DDP-Lieferung in die EU & Schweiz',
+    ],
+    lookbookEyebrow: 'Digitales Lookbook · 01 — 04',
+    lookbookTitle: 'Architektonische Silhouetten für Ihre Marke',
+  },
+  fr: {
+    archiveBadge: 'ARCHIVE N° 01 · ATELIER MARQUE BLANCHE & ODM',
+    workbenchCta: 'Ouvrir le Studio ODM Interactif',
+    ticker: [
+      'Tanneries Certifiées LWG Gold',
+      'MOQ Dès 50 Pièces',
+      'Prototypage en 7–10 Jours',
+      'Tranches Peintes Main 4 Couches',
+      'Bouclerie Laiton Massif PVD',
+      'Expédition DDP Europe & Amérique du Nord',
+    ],
+    lookbookEyebrow: 'Lookbook Digital · 01 — 04',
+    lookbookTitle: 'Silhouettes Architecturales, Prêtes pour Votre Griffe',
+  },
+}[locale];
 
 const homeSchema = {
   '@context': 'https://schema.org',
@@ -32,82 +78,91 @@ const homeSchema = {
   description={t.meta.homeDesc}
   jsonLd={homeSchema}
 >
-  <!-- Editorial Hero -->
-  <section class="relative overflow-hidden hairline-b">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-14 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-      <div class="lg:col-span-6 space-y-8">
-        <p class="eyebrow">{t.hero.eyebrow}</p>
-        <h1 class="font-display text-5xl sm:text-6xl lg:text-[4.25rem] leading-[1.04] font-normal text-ink">
-          {t.hero.titleLine1}<br />
-          <span class="italic text-espresso">{t.hero.titleLine2}</span>
-        </h1>
-        <p class="text-base md:text-lg text-muted leading-relaxed max-w-xl font-light">
-          {t.hero.subtitle}
-        </p>
-        <div class="flex flex-wrap items-center gap-4 pt-2">
-          <a
-            href={getLocalizedPath('/collections', locale)}
-            class="px-8 py-4 bg-obsidian text-ivory text-xs tracking-[0.2em] uppercase hover:bg-espresso transition-colors"
-          >
-            {t.hero.ctaPrimary}
-          </a>
-          <a
-            href={getLocalizedPath('/contact', locale)}
-            class="px-8 py-4 border border-ink/25 text-ink text-xs tracking-[0.2em] uppercase hover:border-bronze hover:text-bronze transition-colors"
-          >
-            {t.hero.ctaSecondary}
-          </a>
-        </div>
-      </div>
+  <!-- 1. Full-Bleed Magazine Editorial Hero -->
+  <section class="relative min-h-[84vh] flex items-end overflow-hidden bg-obsidian text-ivory">
+    <Image
+      src={heroAtelierImg}
+      alt={`${SITE_CONFIG.brandName} — Editorial Full-Grain Leather Atelier`}
+      widths={[900, 1440, 1920]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover object-center opacity-70 scale-[1.02]"
+    />
+    <!-- Architectural Dark Gradient Scrim -->
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-obsidian/20"
+      aria-hidden="true"
+    />
 
-      <div class="lg:col-span-6">
-        <div class="relative bg-sand aspect-[16/11] lg:aspect-[5/4] overflow-hidden">
-          <Image
-            src={heroAtelierImg}
-            alt={`${SITE_CONFIG.brandName} — Structured Espresso Full-Grain Leather Tote`}
-            widths={[640, 1080, 1440]}
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            loading="eager"
-            fetchpriority="high"
-            class="w-full h-full object-cover object-center"
-          />
-          <div class="absolute bottom-5 left-5 bg-ivory/90 backdrop-blur-sm px-4 py-2.5 border border-stone">
-            <p class="text-[10px] tracking-[0.2em] uppercase text-bronze">LWG Gold Certified</p>
-            <p class="font-display text-base text-ink">Italian Full-Grain Calfskin</p>
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-10 pt-28 pb-14 lg:pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+        <div class="lg:col-span-8 space-y-6">
+          <p class="text-[11px] tracking-[0.26em] uppercase text-bronze font-mono">
+            {EXTRA.archiveBadge}
+          </p>
+          <h1 class="font-display text-5xl sm:text-7xl lg:text-[5.25rem] leading-[0.98] font-normal text-ivory">
+            {t.hero.titleLine1}<br />
+            <span class="italic text-[#DFC59B]">{t.hero.titleLine2}</span>
+          </h1>
+          <p class="text-base md:text-lg text-ivory/80 leading-relaxed max-w-xl font-light">
+            {t.hero.subtitle}
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-3">
+            <a
+              href="#atelier-studio"
+              class="px-8 py-4 bg-ivory text-obsidian text-xs tracking-[0.2em] uppercase font-medium hover:bg-sand transition-colors"
+            >
+              {EXTRA.workbenchCta} ↓
+            </a>
+            <a
+              href={getLocalizedPath('/collections', locale)}
+              class="px-8 py-4 border border-ivory/35 text-ivory text-xs tracking-[0.2em] uppercase hover:border-bronze hover:text-[#DFC59B] transition-colors"
+            >
+              {t.hero.ctaPrimary}
+            </a>
+          </div>
+        </div>
+
+        <!-- Editorial Coordinates & Key Specs Plate -->
+        <div class="lg:col-span-4 lg:justify-self-end w-full max-w-sm border border-ivory/20 bg-obsidian/65 backdrop-blur-md p-6 space-y-4">
+          <div class="flex items-center justify-between text-[10px] tracking-[0.2em] uppercase text-ivory/50 font-mono">
+            <span>MILAN / GUANGZHOU</span>
+            <span>EST. {SITE_CONFIG.foundedYear}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-4 pt-2 border-t border-ivory/15">
+            <div>
+              <p class="font-display text-3xl text-ivory">{SITE_CONFIG.metrics.moq}</p>
+              <p class="text-[10px] tracking-[0.16em] uppercase text-ivory/55">{t.metrics.moq}</p>
+            </div>
+            <div>
+              <p class="font-display text-3xl text-ivory">{SITE_CONFIG.metrics.samplingDays}</p>
+              <p class="text-[10px] tracking-[0.16em] uppercase text-ivory/55">{t.metrics.sampling}</p>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Key Manufacturing Metrics Strip -->
-  <section class="bg-sand/55 hairline-b">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-10 grid grid-cols-2 lg:grid-cols-4 gap-8">
-      <div class="space-y-1">
-        <p class="font-display text-3xl md:text-4xl text-ink">{SITE_CONFIG.metrics.years}</p>
-        <p class="text-[11px] tracking-[0.18em] uppercase text-muted">{t.metrics.years}</p>
-      </div>
-      <div class="space-y-1">
-        <p class="font-display text-3xl md:text-4xl text-ink">{SITE_CONFIG.metrics.moq}</p>
-        <p class="text-[11px] tracking-[0.18em] uppercase text-muted">{t.metrics.moq}</p>
-      </div>
-      <div class="space-y-1">
-        <p class="font-display text-3xl md:text-4xl text-ink">{SITE_CONFIG.metrics.samplingDays}</p>
-        <p class="text-[11px] tracking-[0.18em] uppercase text-muted">{t.metrics.sampling}</p>
-      </div>
-      <div class="space-y-1">
-        <p class="font-display text-3xl md:text-4xl text-ink">{SITE_CONFIG.metrics.monthlyCapacity}</p>
-        <p class="text-[11px] tracking-[0.18em] uppercase text-muted">{t.metrics.capacity}</p>
-      </div>
+  <!-- 2. Editorial Craftsmanship Marquee Ticker -->
+  <div class="bg-[#11100F] text-ivory/75 border-y border-ivory/10 overflow-hidden py-3.5" aria-hidden="true">
+    <div class="atelier-ticker">
+      {[...EXTRA.ticker, ...EXTRA.ticker].map((item) => (
+        <span class="inline-flex items-center gap-6 px-6 text-[11px] tracking-[0.24em] uppercase whitespace-nowrap">
+          <span>{item}</span>
+          <span class="text-bronze text-[9px]">◆</span>
+        </span>
+      ))}
     </div>
-  </section>
+  </div>
 
-  <!-- Featured ODM Silhouettes -->
+  <!-- 3. Asymmetric Digital Gallery Lookbook (Polène / Valextra Editorial Rhythm) -->
   <section class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 reveal">
       <div class="max-w-2xl space-y-3">
-        <p class="eyebrow">{t.home.featuredEyebrow}</p>
-        <h2 class="font-display text-4xl md:text-5xl text-ink font-normal">{t.home.featuredTitle}</h2>
+        <p class="eyebrow">{EXTRA.lookbookEyebrow}</p>
+        <h2 class="font-display text-4xl md:text-5xl text-ink font-normal">{EXTRA.lookbookTitle}</h2>
         <p class="text-sm md:text-base text-muted leading-relaxed">{t.home.featuredSubtitle}</p>
       </div>
       <a
@@ -118,60 +173,141 @@ const homeSchema = {
       </a>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
-      {featured.map((product) => (
-        <ProductCard product={product} locale={locale} />
-      ))}
-    </div>
-  </section>
-
-  <!-- Craftsmanship & Materiality Split -->
-  <section class="bg-sand/65 hairline-t hairline-b">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-      <div class="lg:col-span-5">
-        <div class="bg-ivory p-3 border border-stone">
-          <div class="aspect-[4/5] overflow-hidden bg-sand">
-            <Image
-              src={productToteImg}
-              alt="Full-grain leather craftsmanship and brushed brass hardware detail"
-              widths={[480, 820]}
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              class="w-full h-full object-cover object-center"
-            />
-          </div>
-        </div>
-      </div>
-
-      <div class="lg:col-span-7 space-y-8">
-        <div class="space-y-3">
-          <p class="eyebrow">{t.home.craftEyebrow}</p>
-          <h2 class="font-display text-4xl md:text-5xl text-ink font-normal">{t.home.craftTitle}</h2>
-          <p class="text-base text-muted leading-relaxed max-w-2xl">{t.home.craftBody}</p>
-        </div>
-
-        <div class="divide-y divide-stone border-t border-b border-stone">
-          {t.home.craftPoints.map((pt) => (
-            <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
-              <h3 class="sm:col-span-5 font-display text-2xl text-ink">{pt.title}</h3>
-              <p class="sm:col-span-7 text-sm text-muted leading-relaxed">{pt.desc}</p>
-            </div>
-          ))}
-        </div>
-
-        <div>
+    <!-- Row 1: Asymmetric 7 / 5 Gallery Split -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      {lookbookProducts[0] && (
+        <article class="lg:col-span-7 group reveal">
           <a
-            href={getLocalizedPath('/odm-process', locale)}
-            class="inline-block px-8 py-4 border border-obsidian text-ink text-xs tracking-[0.2em] uppercase hover:bg-obsidian hover:text-ivory transition-colors"
+            href={getLocalizedPath(`/products/${lookbookProducts[0].slug}`, locale)}
+            class="block relative overflow-hidden bg-sand aspect-[4/4.3]"
           >
-            {t.home.craftCta}
+            <Image
+              src={lookbookProducts[0].image}
+              alt={lookbookProducts[0].copy[locale].name}
+              widths={[640, 1080]}
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            />
+            <span class="absolute top-5 left-5 bg-ivory/90 backdrop-blur-sm px-3 py-1 text-[10px] tracking-[0.2em] uppercase font-mono text-ink">
+              01 · {lookbookProducts[0].sku}
+            </span>
           </a>
-        </div>
-      </div>
+          <div class="pt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div class="space-y-1.5 max-w-lg">
+              <h3 class="font-display text-3xl text-ink group-hover:text-bronze transition-colors">
+                <a href={getLocalizedPath(`/products/${lookbookProducts[0].slug}`, locale)}>
+                  {lookbookProducts[0].copy[locale].name}
+                </a>
+              </h3>
+              <p class="text-sm text-muted">{lookbookProducts[0].copy[locale].shortDesc}</p>
+            </div>
+            <span class="text-xs font-mono text-bronze shrink-0">MOQ {lookbookProducts[0].moq}</span>
+          </div>
+        </article>
+      )}
+
+      {lookbookProducts[1] && (
+        <article class="lg:col-span-5 lg:mt-24 group reveal">
+          <a
+            href={getLocalizedPath(`/products/${lookbookProducts[1].slug}`, locale)}
+            class="block relative overflow-hidden bg-sand aspect-[4/5]"
+          >
+            <Image
+              src={lookbookProducts[1].image}
+              alt={lookbookProducts[1].copy[locale].name}
+              widths={[480, 820]}
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            />
+            <span class="absolute top-5 left-5 bg-ivory/90 backdrop-blur-sm px-3 py-1 text-[10px] tracking-[0.2em] uppercase font-mono text-ink">
+              02 · {lookbookProducts[1].sku}
+            </span>
+          </a>
+          <div class="pt-6 space-y-1.5">
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="font-display text-3xl text-ink group-hover:text-bronze transition-colors">
+                <a href={getLocalizedPath(`/products/${lookbookProducts[1].slug}`, locale)}>
+                  {lookbookProducts[1].copy[locale].name}
+                </a>
+              </h3>
+              <span class="text-xs font-mono text-bronze shrink-0">MOQ {lookbookProducts[1].moq}</span>
+            </div>
+            <p class="text-sm text-muted">{lookbookProducts[1].copy[locale].shortDesc}</p>
+          </div>
+        </article>
+      )}
+    </div>
+
+    <!-- Row 2: Reversed Asymmetric 5 / 7 Technical Blueprints -->
+    <div class="mt-16 lg:mt-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      {lookbookProducts[2] && (
+        <article class="lg:col-span-5 group reveal">
+          <a
+            href={getLocalizedPath(`/products/${lookbookProducts[2].slug}`, locale)}
+            class="block relative overflow-hidden bg-sand aspect-[4/5] border border-stone"
+          >
+            <Image
+              src={lookbookProducts[2].image}
+              alt={lookbookProducts[2].copy[locale].name}
+              class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            />
+            <span class="absolute top-5 left-5 bg-ivory/90 px-3 py-1 text-[10px] tracking-[0.2em] uppercase font-mono text-ink">
+              03 · {lookbookProducts[2].sku}
+            </span>
+          </a>
+          <div class="pt-6 space-y-1.5">
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="font-display text-3xl text-ink group-hover:text-bronze transition-colors">
+                <a href={getLocalizedPath(`/products/${lookbookProducts[2].slug}`, locale)}>
+                  {lookbookProducts[2].copy[locale].name}
+                </a>
+              </h3>
+              <span class="text-xs font-mono text-bronze shrink-0">MOQ {lookbookProducts[2].moq}</span>
+            </div>
+            <p class="text-sm text-muted">{lookbookProducts[2].copy[locale].shortDesc}</p>
+          </div>
+        </article>
+      )}
+
+      {lookbookProducts[3] && (
+        <article class="lg:col-span-7 lg:mt-16 group reveal">
+          <a
+            href={getLocalizedPath(`/products/${lookbookProducts[3].slug}`, locale)}
+            class="block relative overflow-hidden bg-sand aspect-[4/4.2] border border-stone"
+          >
+            <Image
+              src={lookbookProducts[3].image}
+              alt={lookbookProducts[3].copy[locale].name}
+              class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            />
+            <span class="absolute top-5 left-5 bg-ivory/90 px-3 py-1 text-[10px] tracking-[0.2em] uppercase font-mono text-ink">
+              04 · {lookbookProducts[3].sku}
+            </span>
+          </a>
+          <div class="pt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div class="space-y-1.5 max-w-lg">
+              <h3 class="font-display text-3xl text-ink group-hover:text-bronze transition-colors">
+                <a href={getLocalizedPath(`/products/${lookbookProducts[3].slug}`, locale)}>
+                  {lookbookProducts[3].copy[locale].name}
+                </a>
+              </h3>
+              <p class="text-sm text-muted">{lookbookProducts[3].copy[locale].shortDesc}</p>
+            </div>
+            <span class="text-xs font-mono text-bronze shrink-0">MOQ {lookbookProducts[3].moq}</span>
+          </div>
+        </article>
+      )}
     </div>
   </section>
 
-  <!-- 4-Step ODM Workflow -->
-  <section class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
+  <!-- 4. SIGNATURE DIFFERENTIATOR: Interactive ODM Leather Configurator -->
+  <AtelierConfigurator locale={locale} />
+
+  <!-- 5. SIGNATURE DIFFERENTIATOR: Interactive Craftsmanship Hotspots -->
+  <CraftHotspots locale={locale} />
+
+  <!-- 6. Four-Stage ODM Workflow -->
+  <section class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28 reveal">
     <div class="max-w-2xl space-y-3 mb-14">
       <p class="eyebrow">{t.home.processEyebrow}</p>
       <h2 class="font-display text-4xl md:text-5xl text-ink font-normal">{t.home.processTitle}</h2>
@@ -188,9 +324,9 @@ const homeSchema = {
     </div>
   </section>
 
-  <!-- Bottom Editorial CTA -->
-  <section class="max-w-7xl mx-auto px-6 lg:px-10">
-    <div class="bg-obsidian text-ivory px-8 py-16 md:px-16 md:py-20 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
+  <!-- 7. Bottom Editorial CTA -->
+  <section class="max-w-7xl mx-auto px-6 lg:px-10 reveal">
+    <div class="bg-obsidian text-ivory px-8 py-16 md:px-16 md:py-20 flex flex-col lg:flex-row lg:items-center justify-between gap-10 border border-ivory/10">
       <div class="max-w-2xl space-y-4">
         <p class="text-[11px] tracking-[0.22em] uppercase text-bronze">{t.home.ctaEyebrow}</p>
         <h2 class="font-display text-4xl md:text-5xl font-normal text-ivory">{t.home.ctaTitle}</h2>

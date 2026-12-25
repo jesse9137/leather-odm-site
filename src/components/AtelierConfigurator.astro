@@ -1,0 +1,582 @@
+---
+import { getLocalizedPath, type Locale } from '../i18n/config';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const COPY = {
+  en: {
+    eyebrow: 'Interactive ODM Workbench',
+    title: 'Preview Your Private-Label Piece',
+    subtitle:
+      'Test silhouette proportions, LWG tannery hides, PVD hardware plating, and live brand stamping before ordering a physical counter sample.',
+    step1: '01 · Base Silhouette',
+    step2: '02 · Leather Hide & Tannery Code',
+    step3: '03 · Hardware Plating (PVD)',
+    step4: '04 · Live Brand Stamping',
+    brandPlaceholder: 'Type your brand name (e.g. MAISON LUNE)',
+    stamps: {
+      deboss: 'Blind Deboss',
+      foil: 'Gold Foil',
+      plaque: 'Metal Plaque',
+    },
+    moqLabel: 'Min. Order',
+    sampleLabel: 'Counter Sample',
+    fobLabel: 'Est. FOB Range',
+    cta: 'Send This Spec to Atelier',
+    note: 'Exports your exact tannery code, plating, and branding into an ODM brief.',
+    silhouettes: {
+      tote: 'Solène Tote (AV-T01)',
+      crossbody: 'Mila Flap (AV-C02)',
+      briefcase: 'Vienna Folio (AV-B03)',
+    },
+  },
+  de: {
+    eyebrow: 'Interaktives ODM-Atelier',
+    title: 'Vorschau Ihrer Eigenmarke',
+    subtitle:
+      'Testen Sie Silhouetten, LWG-Lederfarben, PVD-Beschläge und Ihre eigene Logoprägung live, bevor Sie ein physisches Muster bestellen.',
+    step1: '01 · Basis-Silhouette',
+    step2: '02 · Lederart & Gerberei-Code',
+    step3: '03 · Metallbeschläge (PVD)',
+    step4: '04 · Live-Logoprägung',
+    brandPlaceholder: 'Ihr Markenname (z. B. STUDIO NORD)',
+    stamps: {
+      deboss: 'Blindprägung',
+      foil: 'Goldfolie',
+      plaque: 'Metallplakette',
+    },
+    moqLabel: 'Mindestmenge',
+    sampleLabel: 'Musterbau',
+    fobLabel: 'Richtpreis (FOB)',
+    cta: 'Spezifikation an Atelier senden',
+    note: 'Übernimmt Ledercode, Beschläge und Prägung direkt in Ihre Anfrage.',
+    silhouettes: {
+      tote: 'Solène Shopper (AV-T01)',
+      crossbody: 'Mila Umhängetasche (AV-C02)',
+      briefcase: 'Vienna Aktentasche (AV-B03)',
+    },
+  },
+  fr: {
+    eyebrow: 'Atelier ODM Interactif',
+    title: 'Visualisez Votre Modèle Marque Blanche',
+    subtitle:
+      'Testez nos silhouettes, peaux certifiées LWG, finitions métalliques PVD et le marquage de votre logo en direct avant le prototypage physique.',
+    step1: '01 · Silhouette de Base',
+    step2: '02 · Cuir & Code Tannerie',
+    step3: '03 · Bouclerie (PVD)',
+    step4: '04 · Marquage Logo en Direct',
+    brandPlaceholder: 'Nom de votre maison (ex. MAISON SOLÈNE)',
+    stamps: {
+      deboss: 'Embossage à Sec',
+      foil: 'Dorure à Chaud',
+      plaque: 'Plaque Métal',
+    },
+    moqLabel: 'MOQ',
+    sampleLabel: 'Prototype',
+    fobLabel: 'Estimation FOB',
+    cta: 'Envoyer cette Fiche à l’Atelier',
+    note: 'Transfère automatiquement votre configuration dans votre demande de devis.',
+    silhouettes: {
+      tote: 'Cabas Solène (AV-T01)',
+      crossbody: 'Sac Mila (AV-C02)',
+      briefcase: 'Porte-Documents Vienna (AV-B03)',
+    },
+  },
+}[locale];
+
+const contactUrl = getLocalizedPath('/contact', locale);
+---
+
+<section id="atelier-studio" class="bg-obsidian text-ivory py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <!-- Section Heading -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+      <div class="max-w-2xl space-y-3">
+        <p class="text-[11px] tracking-[0.24em] uppercase text-bronze">{COPY.eyebrow}</p>
+        <h2 class="font-display text-4xl md:text-5xl font-normal text-ivory">{COPY.title}</h2>
+        <p class="text-sm md:text-base text-ivory/65 leading-relaxed">{COPY.subtitle}</p>
+      </div>
+      <div class="text-xs tracking-[0.18em] uppercase text-ivory/45 font-mono" id="cfg-archive-tag">
+        AV-T01 · BATCH #01 · BRUSHED BRASS
+      </div>
+    </div>
+
+    <!-- Main Workbench Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+      <!-- Left: Live Architectural Preview Stage -->
+      <div class="lg:col-span-7 bg-[#201E1C] border border-ivory/10 p-6 md:p-10 flex flex-col justify-between relative overflow-hidden">
+        <!-- Corner Atelier Grid Marks -->
+        <div class="flex items-center justify-between text-[10px] tracking-[0.2em] uppercase text-ivory/45 font-mono">
+          <span id="cfg-stage-sku">SPEC SHEET · AV-T01</span>
+          <span id="cfg-stage-leather">LWG GOLD · COGNAC CALFSKIN</span>
+        </div>
+
+        <!-- SVG Bag Canvas -->
+        <div class="my-6 flex items-center justify-center min-h-[340px] md:min-h-[420px]">
+          <svg
+            id="cfg-svg"
+            viewBox="0 0 560 460"
+            class="w-full max-w-[490px] h-auto drop-shadow-[0_28px_36px_rgba(0,0,0,0.45)]"
+            role="img"
+            aria-label="Interactive leather bag preview"
+          >
+            <defs>
+              <!-- Subtle Leather Grain Filter -->
+              <filter id="leatherGrain" x="0%" y="0%" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="3" result="noise" />
+                <feColorMatrix type="saturate" values="0" in="noise" result="monoNoise" />
+                <feBlend in="SourceGraphic" in2="monoNoise" mode="multiply" />
+              </filter>
+              <linearGradient id="leatherHighlight" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16" />
+                <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.02" />
+                <stop offset="100%" stop-color="#000000" stop-opacity="0.26" />
+              </linearGradient>
+            </defs>
+
+            <!-- Soft Plinth Shadow -->
+            <ellipse cx="280" cy="408" rx="168" ry="15" fill="#000000" fill-opacity="0.48" />
+
+            <!-- SILHOUETTE 1: SOLENE ARCHITECTURAL TOTE (AV-T01) -->
+            <g id="bag-tote" class="bag-shape">
+              <!-- Handles -->
+              <path
+                d="M204 156V86C204 54 234 40 280 40C326 40 356 54 356 86V156"
+                fill="none"
+                stroke="#7A4A2A"
+                stroke-width="14"
+                stroke-linecap="round"
+                class="leather-stroke"
+              />
+              <!-- Rear Gusset Wings -->
+              <path d="M128 154L104 368C103 379 112 388 123 388H437C448 388 457 379 456 368L432 154H128Z" fill="#7A4A2A" class="leather-fill-dark" />
+              <!-- Main Structured Body -->
+              <path d="M142 146H418L434 374C435 384 427 392 417 392H143C133 392 125 384 126 374L142 146Z" fill="#7A4A2A" class="leather-fill" />
+              <path d="M142 146H418L434 374C435 384 427 392 417 392H143C133 392 125 384 126 374L142 146Z" fill="url(#leatherHighlight)" />
+              <!-- Architectural Stitch Lines -->
+              <path d="M152 158H408L422 368C423 375 417 381 410 381H150C143 381 137 375 138 368L152 158Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 4" />
+              <!-- Center Strap & Brass Clasp -->
+              <rect x="262" y="146" width="36" height="62" rx="3" fill="#7A4A2A" class="leather-fill-dark" />
+              <rect x="268" y="188" width="24" height="30" rx="2" fill="#C4A06B" class="hardware-fill" />
+              <circle cx="280" cy="204" r="3.5" fill="#171615" />
+              <!-- Handle Rivets -->
+              <circle cx="204" cy="166" r="4" fill="#C4A06B" class="hardware-fill" />
+              <circle cx="356" cy="166" r="4" fill="#C4A06B" class="hardware-fill" />
+            </g>
+
+            <!-- SILHOUETTE 2: MILA FLAP CROSSBODY (AV-C02) -->
+            <g id="bag-crossbody" class="bag-shape hidden">
+              <!-- Slender Crossbody Strap -->
+              <path
+                d="M168 188V116C168 62 214 38 280 38C346 38 392 62 392 116V188"
+                fill="none"
+                stroke="#7A4A2A"
+                stroke-width="8"
+                class="leather-stroke"
+              />
+              <!-- Main Body -->
+              <rect x="136" y="176" width="288" height="206" rx="18" fill="#7A4A2A" class="leather-fill" />
+              <rect x="136" y="176" width="288" height="206" rx="18" fill="url(#leatherHighlight)" />
+              <!-- Sculpted Front Flap -->
+              <path d="M136 194C136 184 144 176 154 176H406C416 176 424 184 424 194V268C424 282 412 292 398 292H162C148 292 136 282 136 268V194Z" fill="#7A4A2A" class="leather-fill-dark" />
+              <path d="M148 282H412" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 4" />
+              <!-- Signature Turn-Lock Hardware -->
+              <rect x="256" y="276" width="48" height="26" rx="3" fill="#C4A06B" class="hardware-fill" />
+              <rect x="271" y="286" width="18" height="6" rx="2" fill="#171615" />
+              <!-- Side D-Rings -->
+              <rect x="158" y="172" width="14" height="10" rx="2" fill="#C4A06B" class="hardware-fill" />
+              <rect x="388" y="172" width="14" height="10" rx="2" fill="#C4A06B" class="hardware-fill" />
+            </g>
+
+            <!-- SILHOUETTE 3: VIENNA SLIM BRIEFCASE (AV-B03) -->
+            <g id="bag-briefcase" class="bag-shape hidden">
+              <!-- Rolled Handles -->
+              <path
+                d="M216 164V116C216 94 238 80 280 80C322 80 344 94 344 116V164"
+                fill="none"
+                stroke="#7A4A2A"
+                stroke-width="13"
+                stroke-linecap="round"
+                class="leather-stroke"
+              />
+              <!-- Slim Executive Body -->
+              <rect x="96" y="156" width="368" height="232" rx="12" fill="#7A4A2A" class="leather-fill" />
+              <rect x="96" y="156" width="368" height="232" rx="12" fill="url(#leatherHighlight)" />
+              <!-- Top Zipper Rail -->
+              <line x1="112" y1="168" x2="448" y2="168" stroke="#C4A06B" stroke-width="3" class="hardware-stroke" />
+              <!-- Front Architectural Panel -->
+              <rect x="116" y="220" width="328" height="148" rx="6" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="3 4" />
+              <!-- Zipper Pull & Hardware Studs -->
+              <rect x="436" y="162" width="16" height="22" rx="2" fill="#C4A06B" class="hardware-fill" />
+              <circle cx="216" cy="176" r="4" fill="#C4A06B" class="hardware-fill" />
+              <circle cx="344" cy="176" r="4" fill="#C4A06B" class="hardware-fill" />
+            </g>
+
+            <!-- LIVE BRAND STAMPING OVERLAY -->
+            <g id="cfg-brand-group" transform="translate(280, 326)">
+              <rect
+                id="cfg-plaque-bg"
+                x="-68"
+                y="-15"
+                width="136"
+                height="28"
+                rx="2"
+                fill="#C4A06B"
+                class="hidden hardware-fill"
+              />
+              <circle id="cfg-plaque-rivet-l" cx="-58" cy="-1" r="2" fill="#171615" class="hidden" />
+              <circle id="cfg-plaque-rivet-r" cx="58" cy="-1" r="2" fill="#171615" class="hidden" />
+              <text
+                id="cfg-brand-text"
+                x="0"
+                y="4"
+                text-anchor="middle"
+                font-family="Cormorant Garamond, Georgia, serif"
+                font-size="16"
+                letter-spacing="4"
+                fill="#D9BE8F"
+              >
+                YOUR LABEL
+              </text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Bottom Live Metrics Strip inside Stage -->
+        <div class="pt-5 border-t border-ivory/10 grid grid-cols-3 gap-4 text-xs">
+          <div>
+            <p class="text-ivory/45 uppercase tracking-[0.16em] text-[10px]">{COPY.moqLabel}</p>
+            <p class="font-display text-xl text-ivory mt-0.5" id="cfg-moq">50 pcs / color</p>
+          </div>
+          <div>
+            <p class="text-ivory/45 uppercase tracking-[0.16em] text-[10px]">{COPY.sampleLabel}</p>
+            <p class="font-display text-xl text-ivory mt-0.5" id="cfg-sample">7–10 days</p>
+          </div>
+          <div>
+            <p class="text-ivory/45 uppercase tracking-[0.16em] text-[10px]">{COPY.fobLabel}</p>
+            <p class="font-display text-xl text-bronze mt-0.5" id="cfg-fob">$48 – $64</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Atelier Spec Controls -->
+      <div class="lg:col-span-5 flex flex-col justify-between gap-7">
+        <div class="space-y-7">
+          <!-- 01 Silhouette -->
+          <div class="space-y-3">
+            <p class="text-[11px] tracking-[0.2em] uppercase text-bronze">{COPY.step1}</p>
+            <div class="grid grid-cols-1 gap-2">
+              <button
+                type="button"
+                data-cfg-shape="tote"
+                data-sku="AV-T01"
+                data-moq="50 pcs / color"
+                data-sample="7–10 days"
+                data-fob="$48 – $64"
+                class="cfg-shape-btn text-left px-4 py-3 text-xs tracking-[0.14em] uppercase border border-bronze bg-ivory/10 text-ivory transition-colors cursor-pointer"
+              >
+                {COPY.silhouettes.tote}
+              </button>
+              <button
+                type="button"
+                data-cfg-shape="crossbody"
+                data-sku="AV-C02"
+                data-moq="50 pcs / color"
+                data-sample="7–10 days"
+                data-fob="$36 – $52"
+                class="cfg-shape-btn text-left px-4 py-3 text-xs tracking-[0.14em] uppercase border border-ivory/15 text-ivory/70 hover:border-ivory/40 transition-colors cursor-pointer"
+              >
+                {COPY.silhouettes.crossbody}
+              </button>
+              <button
+                type="button"
+                data-cfg-shape="briefcase"
+                data-sku="AV-B03"
+                data-moq="60 pcs / color"
+                data-sample="10 days"
+                data-fob="$54 – $74"
+                class="cfg-shape-btn text-left px-4 py-3 text-xs tracking-[0.14em] uppercase border border-ivory/15 text-ivory/70 hover:border-ivory/40 transition-colors cursor-pointer"
+              >
+                {COPY.silhouettes.briefcase}
+              </button>
+            </div>
+          </div>
+
+          <!-- 02 Leather Swatches -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <p class="text-[11px] tracking-[0.2em] uppercase text-bronze">{COPY.step2}</p>
+              <span class="text-xs text-ivory/70" id="cfg-leather-name">Cognac Calfskin (#01)</span>
+            </div>
+            <div class="grid grid-cols-6 gap-2.5">
+              {[
+                { name: 'Cognac Calfskin (#01)', code: 'BATCH #01', hex: '#7A4A2A', dark: '#5E361C' },
+                { name: 'Espresso Box (#02)', code: 'BATCH #02', hex: '#2F2019', dark: '#201510' },
+                { name: 'Obsidian Nero (#03)', code: 'BATCH #03', hex: '#1F1E1D', dark: '#141312' },
+                { name: 'Warm Taupe Pebble (#04)', code: 'BATCH #04', hex: '#A89783', dark: '#8A7A68' },
+                { name: 'Forest Veg-Tan (#05)', code: 'BATCH #05', hex: '#283B32', dark: '#1C2A24' },
+                { name: 'Ivory Ecru (#06)', code: 'BATCH #06', hex: '#DDD5C8', dark: '#C4BAAA' },
+              ].map((sw, idx) => (
+                <button
+                  type="button"
+                  title={sw.name}
+                  data-cfg-leather={sw.name}
+                  data-cfg-code={sw.code}
+                  data-cfg-hex={sw.hex}
+                  data-cfg-dark={sw.dark}
+                  class:list={[
+                    'cfg-leather-btn h-11 border transition-transform hover:scale-105 cursor-pointer',
+                    idx === 0 ? 'border-ivory ring-1 ring-bronze' : 'border-ivory/20',
+                  ]}
+                  style={`background-color: ${sw.hex};`}
+                  aria-label={sw.name}
+                />
+              ))}
+            </div>
+          </div>
+
+          <!-- 03 Hardware Plating -->
+          <div class="space-y-3">
+            <p class="text-[11px] tracking-[0.2em] uppercase text-bronze">{COPY.step3}</p>
+            <div class="grid grid-cols-2 gap-2">
+              {[
+                { label: 'Brushed Brass', hex: '#C4A06B' },
+                { label: 'Champagne Gold', hex: '#DFC59B' },
+                { label: 'Palladium Silver', hex: '#CFD3D6' },
+                { label: 'Matte Gunmetal', hex: '#4B4D50' },
+              ].map((hw, idx) => (
+                <button
+                  type="button"
+                  data-cfg-hw={hw.label}
+                  data-cfg-hw-hex={hw.hex}
+                  class:list={[
+                    'cfg-hw-btn flex items-center gap-2.5 px-3.5 py-2.5 text-xs border transition-colors cursor-pointer',
+                    idx === 0 ? 'border-bronze bg-ivory/10 text-ivory' : 'border-ivory/15 text-ivory/70 hover:border-ivory/40',
+                  ]}
+                >
+                  <span class="w-3 h-3 rounded-full border border-ivory/25" style={`background-color: ${hw.hex};`} />
+                  <span>{hw.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <!-- 04 Live Brand Stamping -->
+          <div class="space-y-3">
+            <p class="text-[11px] tracking-[0.2em] uppercase text-bronze">{COPY.step4}</p>
+            <input
+              id="cfg-brand-input"
+              type="text"
+              maxlength="18"
+              value="YOUR LABEL"
+              placeholder={COPY.brandPlaceholder}
+              class="w-full bg-[#201E1C] border border-ivory/20 px-4 py-3 text-sm tracking-[0.16em] uppercase text-ivory placeholder:text-ivory/35 focus:outline-none focus:border-bronze"
+            />
+            <div class="grid grid-cols-3 gap-2">
+              <button
+                type="button"
+                data-cfg-stamp="foil"
+                class="cfg-stamp-btn px-3 py-2 text-[11px] tracking-[0.12em] uppercase border border-bronze bg-ivory/10 text-ivory cursor-pointer"
+              >
+                {COPY.stamps.foil}
+              </button>
+              <button
+                type="button"
+                data-cfg-stamp="deboss"
+                class="cfg-stamp-btn px-3 py-2 text-[11px] tracking-[0.12em] uppercase border border-ivory/15 text-ivory/70 cursor-pointer"
+              >
+                {COPY.stamps.deboss}
+              </button>
+              <button
+                type="button"
+                data-cfg-stamp="plaque"
+                class="cfg-stamp-btn px-3 py-2 text-[11px] tracking-[0.12em] uppercase border border-ivory/15 text-ivory/70 cursor-pointer"
+              >
+                {COPY.stamps.plaque}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Export Spec CTA -->
+        <div class="pt-4 border-t border-ivory/10 space-y-3">
+          <a
+            id="cfg-send-link"
+            href={contactUrl}
+            data-base-url={contactUrl}
+            class="block text-center px-6 py-4 bg-ivory text-obsidian text-xs tracking-[0.2em] uppercase font-medium hover:bg-sand transition-colors"
+          >
+            {COPY.cta} →
+          </a>
+          <p class="text-[11px] text-ivory/50 text-center">{COPY.note}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const state = {
+    shape: 'tote',
+    sku: 'AV-T01',
+    leatherName: 'Cognac Calfskin (#01)',
+    leatherCode: 'BATCH #01',
+    leatherHex: '#7A4A2A',
+    leatherDark: '#5E361C',
+    hwName: 'Brushed Brass',
+    hwHex: '#C4A06B',
+    brand: 'YOUR LABEL',
+    stamp: 'foil',
+  };
+
+  const svg = document.getElementById('cfg-svg');
+  const archiveTag = document.getElementById('cfg-archive-tag');
+  const stageSku = document.getElementById('cfg-stage-sku');
+  const stageLeather = document.getElementById('cfg-stage-leather');
+  const leatherNameEl = document.getElementById('cfg-leather-name');
+  const moqEl = document.getElementById('cfg-moq');
+  const sampleEl = document.getElementById('cfg-sample');
+  const fobEl = document.getElementById('cfg-fob');
+  const brandInput = document.getElementById('cfg-brand-input') as HTMLInputElement | null;
+  const brandText = document.getElementById('cfg-brand-text');
+  const brandGroup = document.getElementById('cfg-brand-group');
+  const plaqueBg = document.getElementById('cfg-plaque-bg');
+  const rivetL = document.getElementById('cfg-plaque-rivet-l');
+  const rivetR = document.getElementById('cfg-plaque-rivet-r');
+  const sendLink = document.getElementById('cfg-send-link') as HTMLAnchorElement | null;
+
+  function renderConfigurator() {
+    if (!svg) return;
+
+    // 1. Toggle bag silhouette
+    svg.querySelectorAll('.bag-shape').forEach((g) => g.classList.add('hidden'));
+    document.getElementById(`bag-${state.shape}`)?.classList.remove('hidden');
+
+    // Position brand stamp nicely per silhouette
+    const yPos = state.shape === 'crossbody' ? 236 : state.shape === 'briefcase' ? 292 : 318;
+    brandGroup?.setAttribute('transform', `translate(280, ${yPos})`);
+
+    // 2. Apply leather colors
+    svg.querySelectorAll('.leather-fill').forEach((el) => el.setAttribute('fill', state.leatherHex));
+    svg.querySelectorAll('.leather-fill-dark').forEach((el) => el.setAttribute('fill', state.leatherDark));
+    svg.querySelectorAll('.leather-stroke').forEach((el) => el.setAttribute('stroke', state.leatherDark));
+
+    // 3. Apply hardware plating
+    svg.querySelectorAll('.hardware-fill').forEach((el) => el.setAttribute('fill', state.hwHex));
+    svg.querySelectorAll('.hardware-stroke').forEach((el) => el.setAttribute('stroke', state.hwHex));
+
+    // 4. Apply live brand stamping
+    const displayBrand = (state.brand.trim() || 'YOUR LABEL').toUpperCase();
+    if (brandText) {
+      brandText.textContent = displayBrand;
+      const isPlaque = state.stamp === 'plaque';
+      plaqueBg?.classList.toggle('hidden', !isPlaque);
+      rivetL?.classList.toggle('hidden', !isPlaque);
+      rivetR?.classList.toggle('hidden', !isPlaque);
+
+      if (state.stamp === 'plaque') {
+        brandText.setAttribute('fill', '#171615');
+        brandText.setAttribute('opacity', '0.92');
+      } else if (state.stamp === 'deboss') {
+        brandText.setAttribute('fill', '#000000');
+        brandText.setAttribute('opacity', '0.38');
+      } else {
+        brandText.setAttribute('fill', state.hwHex);
+        brandText.setAttribute('opacity', '0.95');
+      }
+    }
+
+    // 5. Update metadata headers & deep-link inquiry CTA
+    if (archiveTag) archiveTag.textContent = `${state.sku} · ${state.leatherCode} · ${state.hwName.toUpperCase()}`;
+    if (stageSku) stageSku.textContent = `SPEC SHEET · ${state.sku}`;
+    if (stageLeather) stageLeather.textContent = `LWG GOLD · ${state.leatherName.toUpperCase()}`;
+    if (leatherNameEl) leatherNameEl.textContent = state.leatherName;
+
+    if (sendLink) {
+      const base = sendLink.dataset.baseUrl || '/contact';
+      const specSummary = `${state.sku} | Leather: ${state.leatherName} | Hardware: ${state.hwName} | Branding: ${state.stamp.toUpperCase()} ("${displayBrand}")`;
+      sendLink.href = `${base}?spec=${encodeURIComponent(specSummary)}`;
+    }
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('.cfg-shape-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.shape = btn.dataset.cfgShape || 'tote';
+      state.sku = btn.dataset.sku || 'AV-T01';
+      if (moqEl && btn.dataset.moq) moqEl.textContent = btn.dataset.moq;
+      if (sampleEl && btn.dataset.sample) sampleEl.textContent = btn.dataset.sample;
+      if (fobEl && btn.dataset.fob) fobEl.textContent = btn.dataset.fob;
+
+      document.querySelectorAll('.cfg-shape-btn').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('border-bronze', active);
+        b.classList.toggle('bg-ivory/10', active);
+        b.classList.toggle('text-ivory', active);
+        b.classList.toggle('border-ivory/15', !active);
+        b.classList.toggle('text-ivory/70', !active);
+      });
+      renderConfigurator();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.cfg-leather-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.leatherName = btn.dataset.cfgLeather || state.leatherName;
+      state.leatherCode = btn.dataset.cfgCode || state.leatherCode;
+      state.leatherHex = btn.dataset.cfgHex || state.leatherHex;
+      state.leatherDark = btn.dataset.cfgDark || state.leatherDark;
+
+      document.querySelectorAll('.cfg-leather-btn').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('border-ivory', active);
+        b.classList.toggle('ring-1', active);
+        b.classList.toggle('ring-bronze', active);
+        b.classList.toggle('border-ivory/20', !active);
+      });
+      renderConfigurator();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.cfg-hw-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.hwName = btn.dataset.cfgHw || state.hwName;
+      state.hwHex = btn.dataset.cfgHwHex || state.hwHex;
+
+      document.querySelectorAll('.cfg-hw-btn').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('border-bronze', active);
+        b.classList.toggle('bg-ivory/10', active);
+        b.classList.toggle('text-ivory', active);
+        b.classList.toggle('border-ivory/15', !active);
+        b.classList.toggle('text-ivory/70', !active);
+      });
+      renderConfigurator();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.cfg-stamp-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.stamp = btn.dataset.cfgStamp || 'foil';
+      document.querySelectorAll('.cfg-stamp-btn').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('border-bronze', active);
+        b.classList.toggle('bg-ivory/10', active);
+        b.classList.toggle('text-ivory', active);
+        b.classList.toggle('border-ivory/15', !active);
+        b.classList.toggle('text-ivory/70', !active);
+      });
+      renderConfigurator();
+    });
+  });
+
+  brandInput?.addEventListener('input', () => {
+    state.brand = brandInput.value;
+    renderConfigurator();
+  });
+
+  renderConfigurator();
+</script>

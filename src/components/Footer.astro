@@ -70,7 +70,9 @@ const year = new Date().getFullYear();
         {LOCALES.map((loc) => (
           <a
             href={getLocalizedPath(currentBasePath, loc)}
+            data-locale-choice={loc}
             class:list={[
+              'locale-switch-link',
               loc === locale ? 'text-ivory underline underline-offset-4 decoration-bronze' : 'text-ivory/50 hover:text-ivory',
             ]}
           >

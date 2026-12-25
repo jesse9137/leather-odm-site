@@ -1,0 +1,237 @@
+---
+import { Image } from 'astro:assets';
+import type { Locale } from '../i18n/config';
+import productToteImg from '../assets/images/product-tote.jpg';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const HOTSPOTS = {
+  en: {
+    eyebrow: 'Anatomy of Quiet Luxury',
+    title: 'Inspect the Craft Up Close',
+    hint: 'Click any numbered marker on the bag to inspect our atelier standards.',
+    points: [
+      {
+        id: '01',
+        x: '50%',
+        y: '39%',
+        tag: 'Hardware · PVD Solid Alloy',
+        title: 'Brushed Antique Brass Clasp',
+        spec: '48h Salt-Spray Tested · Lead-Free REACH',
+        desc: 'Vacuum PVD electroplating prevents oxidation and tarnishing. Custom mold engraving available from 100 pcs.',
+      },
+      {
+        id: '02',
+        x: '32%',
+        y: '58%',
+        tag: 'Material · LWG Gold Tannery',
+        title: '1.6mm Italian Full-Grain Calfskin',
+        spec: 'Natural Micro-Grain · Aniline Drum-Dyed',
+        desc: 'Zero synthetic embossing—preserves the hide’s natural tensile strength and develops a rich patina over years of carry.',
+      },
+      {
+        id: '03',
+        x: '74%',
+        y: '52%',
+        tag: 'Edgework · Hand-Finished',
+        title: '4-Coat Heat-Sealed Costa Edging',
+        spec: 'Hand-Sanded · Flex-Tested at -15°C',
+        desc: 'Every raw leather edge is sanded, primed, painted four times, and hot-creased so it never cracks or peels in European winters.',
+      },
+      {
+        id: '04',
+        x: '52%',
+        y: '20%',
+        tag: 'Structure · Saddle Discipline',
+        title: '7–9 SPI Waxed Linen Stitching',
+        spec: 'Reinforced Stress Anchors · 15 kg Load',
+        desc: 'Uniform stitch pitch with hand-knotted stress points ensures the handles retain architectural geometry under daily laptop weight.',
+      },
+    ],
+  },
+  de: {
+    eyebrow: 'Anatomie des Quiet Luxury',
+    title: 'Handwerkskunst im Detail Prüfen',
+    hint: 'Klicken Sie auf einen Marker an der Tasche, um unsere Atelier-Standards zu sehen.',
+    points: [
+      {
+        id: '01',
+        x: '50%',
+        y: '39%',
+        tag: 'Beschläge · PVD-Vollmetall',
+        title: 'Gebürsteter Antikmessing-Verschluss',
+        spec: '48h Salzsprühtest · Bleifrei nach REACH',
+        desc: 'Vakuum-PVD-Beschichtung schützt dauerhaft vor Anlaufen. Individuelle Logogravur ab 100 Stück verfügbar.',
+      },
+      {
+        id: '02',
+        x: '32%',
+        y: '58%',
+        tag: 'Material · LWG-Gold-Gerberei',
+        title: '1,6 mm Italienisches Vollkalbsleder',
+        spec: 'Natürliche Narbung · Fassgefärbt',
+        desc: 'Keine künstliche Prägung—bewahrt die volle Faserstärke und entwickelt über Jahre eine edle Patina.',
+      },
+      {
+        id: '03',
+        x: '74%',
+        y: '52%',
+        tag: 'Kantenveredelung · Handarbeit',
+        title: '4-fach Hitzepolierte Kantenversiegelung',
+        spec: 'Handgeschliffen · Kältetest bis -15 °C',
+        desc: 'Jede Schnittkante wird viermal geschliffen, lackiert und heiß versiegelt—kein Abplatzen im europäischen Winter.',
+      },
+      {
+        id: '04',
+        x: '52%',
+        y: '20%',
+        tag: 'Konstruktion · Sattlerpräzision',
+        title: '7–9 SPI Gewachstes Leinengarn',
+        spec: 'Verstärkte Ankerpunkte · 15 kg Traglast',
+        desc: 'Präzise Stichdichte mit handverknoteten Zugpunkten erhält die architektonische Form auch mit Laptop-Beladung.',
+      },
+    ],
+  },
+  fr: {
+    eyebrow: 'Anatomie du Luxe Discret',
+    title: 'Inspecter le Savoir-Faire de Près',
+    hint: 'Cliquez sur un repère numéroté pour découvrir nos exigences d’atelier.',
+    points: [
+      {
+        id: '01',
+        x: '50%',
+        y: '39%',
+        tag: 'Bouclerie · Alliage Massif PVD',
+        title: 'Fermoir Laiton Vieilli Brossé',
+        spec: 'Test Brouillard Salin 48h · Sans Plomb',
+        desc: 'Placage sous vide PVD anti-ternissement. Gravure de votre logo sur mesure dès 100 pièces.',
+      },
+      {
+        id: '02',
+        x: '32%',
+        y: '58%',
+        tag: 'Matière · Tannerie LWG Gold',
+        title: 'Veau Pleine Fleur Italien 1,6 mm',
+        spec: 'Grain Naturel · Teinture Aniline',
+        desc: 'Sans grainage artificiel—préserve la résistance naturelle de la peau et se patine avec élégance.',
+      },
+      {
+        id: '03',
+        x: '74%',
+        y: '52%',
+        tag: 'Tranches · Finition Main',
+        title: 'Teinture de Tranches en 4 Couches',
+        spec: 'Poncée Main · Test Froid -15 °C',
+        desc: 'Chaque tranche est poncée, teintée quatre fois et filetée à chaud pour résister durablement aux saisons.',
+      },
+      {
+        id: '04',
+        x: '52%',
+        y: '20%',
+        tag: 'Structure · Rigueur Sellière',
+        title: 'Couture Fil de Lin Ciré 7–9 SPI',
+        spec: 'Points d’Arrêt Renforcés · Charge 15 kg',
+        desc: 'Densité de points régulière assurant la tenue architecturale des anses même chargées d’un ordinateur.',
+      },
+    ],
+  },
+}[locale];
+---
+
+<section class="bg-sand/60 hairline-t hairline-b py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="max-w-2xl space-y-3 mb-14">
+      <p class="eyebrow">{HOTSPOTS.eyebrow}</p>
+      <h2 class="font-display text-4xl md:text-5xl text-ink font-normal">{HOTSPOTS.title}</h2>
+      <p class="text-sm text-muted">{HOTSPOTS.hint}</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <!-- Interactive Image with Pulsing Hotspots -->
+      <div class="lg:col-span-6">
+        <div class="relative bg-ivory p-3 border border-stone">
+          <div class="relative aspect-[4/5] overflow-hidden bg-sand">
+            <Image
+              src={productToteImg}
+              alt="Atelier Véra leather craftsmanship detail"
+              widths={[540, 900]}
+              sizes="(max-width: 1024px) 100vw, 48vw"
+              class="w-full h-full object-cover object-center"
+            />
+
+            {HOTSPOTS.points.map((pt, idx) => (
+              <button
+                type="button"
+                data-hotspot-idx={idx}
+                style={`left: ${pt.x}; top: ${pt.y};`}
+                aria-label={`${pt.id} ${pt.title}`}
+                class:list={[
+                  'craft-hotspot-btn absolute -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center text-[11px] font-mono tracking-wider transition-transform hover:scale-110 cursor-pointer',
+                  idx === 0 ? 'bg-obsidian text-ivory ring-2 ring-bronze' : 'bg-ivory/95 text-ink border border-ink/25',
+                ]}
+              >
+                <span class="hotspot-ring absolute inset-0 rounded-full border border-bronze pointer-events-none" />
+                <span class="relative z-10">{pt.id}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Spec Archive Cards -->
+      <div class="lg:col-span-6 space-y-4">
+        {HOTSPOTS.points.map((pt, idx) => (
+          <div
+            data-hotspot-card={idx}
+            class:list={[
+              'craft-hotspot-card border p-6 md:p-7 transition-all duration-300 cursor-pointer',
+              idx === 0 ? 'bg-ivory border-bronze shadow-sm' : 'bg-ivory/50 border-stone hover:border-ink/30',
+            ]}
+          >
+            <div class="flex items-center justify-between gap-4 mb-2">
+              <span class="text-[10px] tracking-[0.2em] uppercase text-bronze">{pt.tag}</span>
+              <span class="font-mono text-xs text-muted">{pt.id}</span>
+            </div>
+            <h3 class="font-display text-2xl text-ink">{pt.title}</h3>
+            <p class="text-sm text-muted leading-relaxed mt-2">{pt.desc}</p>
+            <p class="mt-3 pt-3 hairline-t text-[11px] tracking-[0.14em] uppercase text-ink/75 font-mono">
+              {pt.spec}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const pins = document.querySelectorAll<HTMLButtonElement>('.craft-hotspot-btn');
+  const cards = document.querySelectorAll<HTMLElement>('.craft-hotspot-card');
+
+  function activateHotspot(index: number) {
+    pins.forEach((pin, i) => {
+      const active = i === index;
+      pin.classList.toggle('bg-obsidian', active);
+      pin.classList.toggle('text-ivory', active);
+      pin.classList.toggle('ring-2', active);
+      pin.classList.toggle('ring-bronze', active);
+      pin.classList.toggle('bg-ivory/95', !active);
+      pin.classList.toggle('text-ink', !active);
+    });
+    cards.forEach((card, i) => {
+      const active = i === index;
+      card.classList.toggle('bg-ivory', active);
+      card.classList.toggle('border-bronze', active);
+      card.classList.toggle('shadow-sm', active);
+      card.classList.toggle('bg-ivory/50', !active);
+      card.classList.toggle('border-stone', !active);
+    });
+  }
+
+  pins.forEach((pin, idx) => pin.addEventListener('click', () => activateHotspot(idx)));
+  cards.forEach((card, idx) => card.addEventListener('click', () => activateHotspot(idx)));
+</script>

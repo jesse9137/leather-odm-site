@@ -62,8 +62,9 @@ const navLinks = [
           <>
             <a
               href={getLocalizedPath(currentBasePath, loc)}
+              data-locale-choice={loc}
               class:list={[
-                'transition-colors',
+                'locale-switch-link transition-colors',
                 loc === locale ? 'text-ink font-semibold underline underline-offset-4 decoration-bronze' : 'text-muted hover:text-ink',
               ]}
               hreflang={LOCALE_LABELS[loc].hreflang}
@@ -115,7 +116,9 @@ const navLinks = [
         {LOCALES.map((loc) => (
           <a
             href={getLocalizedPath(currentBasePath, loc)}
+            data-locale-choice={loc}
             class:list={[
+              'locale-switch-link',
               loc === locale ? 'text-ink font-semibold underline underline-offset-4' : 'text-muted',
             ]}
           >
@@ -140,5 +143,15 @@ const navLinks = [
   btn?.addEventListener('click', () => {
     const isHidden = menu?.classList.toggle('hidden');
     btn.setAttribute('aria-expanded', String(!isHidden));
+  });
+
+  // Persist explicit user language choice for Cloudflare Edge Geo-IP middleware
+  document.querySelectorAll<HTMLAnchorElement>('[data-locale-choice]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const choice = link.dataset.localeChoice;
+      if (choice) {
+        document.cookie = `av_locale=${encodeURIComponent(choice)}; path=/; max-age=${60 * 60 * 24 * 30}; SameSite=Lax`;
+      }
+    });
   });
 </script>

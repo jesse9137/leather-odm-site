@@ -113,6 +113,22 @@ const f = t.contact.form;
 </form>
 
 <script>
+  // Auto-populate custom ODM spec passed from the Interactive Atelier Workbench (?spec=...)
+  const params = new URLSearchParams(window.location.search);
+  const incomingSpec = params.get('spec');
+  if (incomingSpec) {
+    document.querySelectorAll<HTMLFormElement>('.odm-inquiry-form').forEach((form) => {
+      const styleInput = form.querySelector<HTMLInputElement>('input[name="styleRef"]');
+      const msgInput = form.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+      if (styleInput && !styleInput.value) {
+        styleInput.value = incomingSpec;
+      }
+      if (msgInput && !msgInput.value) {
+        msgInput.value = `Configured via Atelier Workbench:\n${incomingSpec}\n\nPlease share swatch availability, FOB pricing tiers, and sample timeline.`;
+      }
+    });
+  }
+
   document.querySelectorAll<HTMLFormElement>('.odm-inquiry-form').forEach((form) => {
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
